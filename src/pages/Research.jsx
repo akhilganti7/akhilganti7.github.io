@@ -154,7 +154,7 @@ export default function Research() {
 
       {OTHER_RESEARCH.map((r) => (
         <section className="section sec-grid" key={r.name}>
-          <div className="sec-label"><Decode text="Also" />earlier research, {r.year}</div>
+          <div className="sec-label"><Decode text="Also" />{r.label || 'earlier research'}, {r.year}</div>
           <div className="prose">
             <h3 style={{ fontSize: 28, marginBottom: 4 }}>{r.name}</h3>
             <p style={{ color: 'var(--violet-hi)', marginBottom: 4 }}>{r.role}</p>
@@ -165,15 +165,20 @@ export default function Research() {
                 {r.highlights.map((h) => <div className="callout" key={h.label}><div className="v">{h.value}</div><div className="l">{h.label}</div></div>)}
               </div>
             )}
-            <p className="muted" style={{ marginBottom: 8 }}>What I did</p>
+            <p className="muted" style={{ marginBottom: 8 }}>{r.didLabel || 'What I did'}</p>
             <ul className="did">{r.did.map((d, i) => <li key={i}><T v={d} /></li>)}</ul>
             <p className="muted" style={{ margin: '10px 0 8px' }}>Tools</p>
             <ul className="tags">{r.tools.filter(has).map((t) => <li key={t} className={isTodo(t) ? 'todo' : ''}>{t.replace(/^TODO:?\s*/, '')}</li>)}</ul>
             {r.result && (
               <>
-                <p className="muted" style={{ margin: '18px 0 8px' }}>Result</p>
+                <p className="muted" style={{ margin: '18px 0 8px' }}>{r.resultLabel || 'Result'}</p>
                 <p><T v={r.result} /></p>
               </>
+            )}
+            {r.links && (
+              <div className="btns" style={{ marginTop: 22 }}>
+                {r.links.map((l, i) => <a key={l.href} className={`btn ${i === 0 ? 'solid' : ''}`} href={l.href} target="_blank" rel="noopener noreferrer" data-magnetic data-cursor={l.label.toLowerCase()}>{l.label}</a>)}
+              </div>
             )}
           </div>
         </section>

@@ -72,6 +72,7 @@ export const MILESTONES = [
   { date: '2026-04', label: 'Analyst at Arc Reactor Capital and Baird Augustine' },
   { date: '2026-05', label: 'Payments Analyst Intern at WSIB' },
   { date: '2026-07', label: 'Shipped Stock Compass, a DCF valuation app' },
+  { date: '2026-12', label: 'Released Sixty-Four Coin Flips, a study testing if tweets can predict stock moves' },
 ]
 
 // ---------------------------------------------------------------------
@@ -222,6 +223,33 @@ export const PAPER = {
 }
 
 export const OTHER_RESEARCH = [
+  {
+    name: 'Sixty-Four Coin Flips',
+    label: 'independent study', // small label on the left (default: "earlier research")
+    didLabel: 'What the study did', // default: "What I did"
+    role: 'Working paper on tweet-based stock prediction (not peer reviewed)',
+    year: 'Dec 2026',
+    summary: 'A pre-registered test of whether tweets can predict the next day\'s stock moves, using StockNet, a public set of about 106,000 tweets on 87 US stocks. It found no sign that they do, and showed that the benchmark\'s 3,720 test samples come from only 64 trading days.',
+    highlights: [
+      { value: '48.9%', label: 'Accuracy on 9,863 stock-days: no predictability detected' },
+      { value: '64 days', label: 'Behind the benchmark\'s 3,720 test samples' },
+      { value: '4.1%', label: 'Chance that one coin flip per day matches the published 58.23%' },
+      { value: '68.2%', label: 'Clear price statements matching the same day\'s move (next day: 50.6%)' },
+    ],
+    did: [
+      'Fixed every main hypothesis and pass mark in writing before any model ran.',
+      'Cut tweets off at the market close, and predicted each month using only earlier data.',
+      'Found that the dataset\'s "day" ends two hours after the New York close, which probably leaks a little future information.',
+      'Reported its own failed sanity check: the main model could not detect moves even from same-day tweets, so it may be too weak to rule predictability out.',
+    ],
+    tools: ['Python', 'scikit-learn', 'pandas', 'NumPy', 'LaTeX', 'Claude (AI)'],
+    result: 'Akhil chose the topic and direction. The research, code and paper were built with Claude (AI).',
+    resultLabel: 'How it was made', // default: "Result"
+    links: [
+      { label: 'Read the paper', href: '/sixty-four-coin-flips.pdf' },
+      { label: 'Code', href: 'https://github.com/akhilganti7/sixty-four-coin-flips' },
+    ],
+  },
   {
     name: 'UC Berkeley, Advanced Bioimaging Center',
     role: 'Cancer cell and bio-engineering research intern',
