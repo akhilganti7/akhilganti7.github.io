@@ -315,6 +315,44 @@ export const EXPERIENCE = [
 // ---------------------------------------------------------------------
 export const PROJECTS = [
   {
+    slug: 'sixty-four-coin-flips',
+    name: 'Sixty-Four Coin Flips',
+    status: 'Built',
+    year: 'Dec 2026',
+    oneLiner: 'A pre-registered study of whether tweets can predict the next day\'s stock moves. It found no sign that they do, and showed why the standard benchmark is shakier than it looks.',
+    purpose: 'The best model in the original paper on StockNet, a public set of about 106,000 tweets, called the next day\'s direction 58% of the time. This project asks what a score like that can really show, with every main hypothesis and pass mark fixed before any model ran.',
+    role: 'Chose the topic and direction. Research, code and paper built with Claude (AI).',
+    flow: ['106,000 tweets, cut off at the market close', 'Text models trained only on earlier months', 'Error bars that resample whole trading days', 'Paper numbers filled in from the result files'],
+    stack: ['Python', 'scikit-learn', 'pandas', 'NumPy', 'NLP', 'Bootstrap inference', 'LaTeX'],
+    challenges: [
+      {
+        problem: 'The sanity check failed. Even with tweets from the day being predicted, the main model scored 48.3%.',
+        fix: 'Reported it as a failure, then built a simple word-list reader that does detect same-day moves: 68.2% right when the tweets clearly say up or down.',
+      },
+      {
+        problem: 'The dataset\'s "day" ends at midnight in Central Europe, two hours after the New York close, so some tweets come after the price they are judged against.',
+        fix: 'Rebuilt every time window on New York time and measured the effect. The leak is probably real, but small.',
+      },
+      {
+        problem: 'Stocks move together, so 3,720 test samples from 64 trading days hold far less information than they seem to.',
+        fix: 'Worked out the effective sample size. For someone flipping one coin per day for every stock, it is about 112.',
+      },
+    ],
+    results: [
+      { value: '48.9%', label: 'Accuracy on 9,863 stock-days in 2015: no predictability detected' },
+      { value: '64 days', label: 'Behind the benchmark\'s 3,720 test samples' },
+      { value: '4.1%', label: 'Chance that flipping one coin per day matches the published 58.23%' },
+      { value: '68% vs 51%', label: 'How often clear price statements match the same day\'s move vs the next day\'s' },
+    ],
+    next: 'Run a pretrained language model such as FinBERT through the same test, since only simpler models were tried.',
+    tagline: 'accuracy by when the tweets were posted',
+    images: [
+      { file: 'sixty-four-coin-flips.webp', w: 1200, h: 752, alt: 'Chart of accuracy by when tweets were posted. The word-list reader is near 50% for the previous session and about 68% for the same session. The trained model stays close to 50% throughout.' },
+    ],
+    linkLabels: { demo: 'Read the paper', github: 'Code' },
+    links: { demo: '/sixty-four-coin-flips.pdf', github: 'https://github.com/akhilganti7/sixty-four-coin-flips', huggingface: '' },
+  },
+  {
     slug: 'western-exam-parking',
     name: 'Western Exam Parking',
     status: 'Live',
