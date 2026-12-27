@@ -242,7 +242,7 @@ export const OTHER_RESEARCH = [
       'Found that the dataset\'s "day" ends two hours after the New York close, which probably leaks a little future information.',
       'Reported its own failed sanity check: the main model could not detect moves even from same-day tweets, so it may be too weak to rule predictability out.',
     ],
-    tools: ['Python', 'scikit-learn', 'pandas', 'NumPy', 'LaTeX', 'Claude (AI)'],
+    tools: ['Python', 'scikit-learn', 'pandas', 'NumPy', 'LaTeX'],
     result: 'Akhil chose the topic and direction. The research, code and paper were built with Claude (AI).',
     resultLabel: 'How it was made', // default: "Result"
     links: [
