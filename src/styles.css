@@ -602,8 +602,7 @@ html.plain .reveal::after { display: none; }
   .bar-row .bar-track { grid-column: 1; }
   .gitlog li { grid-template-columns: 70px 1fr; }
   .gitlog .repo { display: none; }
-  .tl-item a { grid-template-columns: 26px 1fr; }
-  .tl-item .dt { grid-column: 2; text-align: left; padding: 6px 0 0; }
+  .tl-item a { grid-template-columns: 26px 1fr auto; }
   .flow { flex-direction: column; }
   .flow-arrow { padding: 6px 0 6px 20px; transform: rotate(90deg); width: 30px; }
   .status .ticker { display: none; }
@@ -624,4 +623,10 @@ html.plain .reveal::after { display: none; }
   .callouts.facts .callout { padding: 14px 12px; }
   .callouts.facts .v { font-size: 26px; }
   .callouts.facts .l { font-size: 11.5px; }
+}
+
+/* Experience dates stay on the right until the screen is phone-sized. */
+@media (max-width: 560px) {
+  .tl-item a { grid-template-columns: 26px 1fr; }
+  .tl-item .dt { grid-column: 2; text-align: left; padding: 6px 0 0; }
 }
