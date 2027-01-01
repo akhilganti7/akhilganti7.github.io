@@ -68,8 +68,8 @@ export const MILESTONES = [
   { date: '2025-07', label: 'DecepBench published at ACL SiCon 2025 in Vienna' },
   { date: '2025-09', label: 'Started Engineering at Western University' },
   { date: '2025-12', label: 'DecepBench at NeurIPS 2025 (CogInterp workshop)' },
+  { date: '2026-01', label: 'Analyst at Arc Reactor Capital and Baird Augustine' },
   { date: '2026-02', label: 'Software Engineer at MomentumMind Research' },
-  { date: '2026-04', label: 'Analyst at Arc Reactor Capital and Baird Augustine' },
   { date: '2026-05', label: 'Payments Analyst Intern at WSIB' },
   { date: '2026-07', label: 'Shipped Stock Compass, a DCF valuation app' },
   { date: '2026-12', label: 'Released Sixty-Four Coin Flips, a study testing if tweets can predict stock moves' },
@@ -297,7 +297,7 @@ export const EXPERIENCE = [
     company: 'MomentumMind Research',
     title: 'Software Engineer',
     team: '',
-    dates: 'TODO: Feb 2026 – end month',
+    dates: 'Feb 2026 – Apr 2026',
     summary: 'Building and shipping production software for a research firm in Mississauga (remote).',
     did: [
       'Built and deployed a scalable app with React, Tailwind CSS and Node.js.',
@@ -312,7 +312,7 @@ export const EXPERIENCE = [
     company: 'Arc Reactor Capital',
     title: 'Private Equity Analyst',
     team: '',
-    dates: 'Apr 2026 – Sep 2026',
+    dates: 'Jan 2026 – Apr 2026',
     summary: 'Private equity analysis for an AI-native venture studio in Austin, Texas (remote).',
     did: [
       'Wrote a global landscape report on 50+ autonomous venture studios, documenting their technology stacks and operating models.',
@@ -326,7 +326,7 @@ export const EXPERIENCE = [
     company: 'Baird Augustine',
     title: 'Investment Analyst',
     team: '',
-    dates: 'Apr 2026 – Sep 2026',
+    dates: 'Jan 2026 – Apr 2026',
     summary: 'Investment analysis for a firm in Los Gatos, California (remote).',
     did: [
       'Market analysis and financial modelling on AI-sector companies, supporting investment theses for a $50M AUM portfolio.',
